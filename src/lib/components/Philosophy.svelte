@@ -18,7 +18,7 @@
             <!-- Image/Bento side -->
             <div use:fadein class="relative">
                 <div
-                    class="aspect-square md:aspect-video lg:aspect-[4/5] bg-carbon rounded-sm military-border relative overflow-hidden group"
+                    class="aspect-[4/5] md:aspect-video lg:aspect-[4/5] bg-carbon rounded-sm military-border relative overflow-hidden group"
                 >
                     <img
                         src={masterAlvaroImg}

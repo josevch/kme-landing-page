@@ -102,7 +102,7 @@
                     Agenda tu clase de prueba
                 </a>
                 <a
-                    href="#programas"
+                    href="#nosotros"
                     class="px-8 py-4 bg-darkgray hover:bg-tactical text-white border border-olive/50 font-oswald text-lg font-bold uppercase tracking-widest text-center transition-all"
                 >
                     Descubre KME

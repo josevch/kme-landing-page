@@ -1,7 +1,6 @@
 <script lang="ts">
     import { Menu, X } from "lucide-svelte";
-    import kmeLogo from "$lib/assets/KME-logo.png";
-
+    import kmeLogo from "$lib/assets/logo.svg";
     let isScrolled = $state(false);
     let isMobileMenuOpen = $state(false);
 
@@ -25,19 +24,10 @@
             <img
                 src={kmeLogo}
                 alt="KME Logo"
-                class="w-12 h-12 object-contain"
+                class="w-full h-full object-contain max-w-32 max-h-32"
             />
             <div>
-                <h1
-                    class="font-oswald text-xl md:text-2xl font-bold tracking-widest text-white uppercase leading-none"
-                >
-                    Krav Maga
-                </h1>
-                <p
-                    class="font-inter text-neon font-semibold text-[10px] md:text-xs tracking-[0.2em] uppercase leading-none mt-1"
-                >
-                    Evolution
-                </p>
+            
             </div>
         </a>
 

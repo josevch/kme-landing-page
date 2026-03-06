@@ -4,9 +4,9 @@
     import somosKmeImg from "$lib/assets/somos-KME.png";
 </script>
 
-<section class="py-24 bg-carbon relative border-y border-neon/20">
+<section id="nosotros" class="py-24 bg-carbon relative border-y border-neon/20">
     <div class="container mx-auto px-6 max-w-7xl">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-[400px_1fr] gap-12 items-center">
             <!-- Copywriting Area -->
             <div>
                 <div
@@ -49,12 +49,7 @@
                             simulaciones bajo estrés controlado</strong
                         >.
                     </p>
-                    <p
-                        class="font-inter text-gray-400 text-lg leading-relaxed italic text-olive"
-                    >
-                        "No enseñamos un deporte, forjamos una mentalidad
-                        inquebrantable para proteger lo que más importa."
-                    </p>
+                   
                 </div>
             </div>
 
@@ -62,10 +57,10 @@
             <div use:fadein={{ delay: 300 }} class="relative mt-8 lg:mt-0">
                 <!-- Main Frame -->
                 <div
-                    class="aspect-video lg:aspect-square bg-darkgray military-border relative overflow-hidden group"
+                    class="aspect-video lg:aspect-video bg-darkgray military-border relative overflow-hidden group"
                 >
                     <div
-                        class="absolute inset-0 bg-carbon mix-blend-multiply opacity-50 z-10 transition-opacity group-hover:opacity-30"
+                        class="absolute inset-0  mix-blend-multiply opacity-50 z-10 transition-opacity group-hover:opacity-30"
                     ></div>
 
                     <img
@@ -100,5 +95,13 @@
                 </div>
             </div>
         </div>
+        <p
+        use:fadein={{ delay: 300 }}
+        class="font-inter pt-4 text-center text-lg leading-relaxed italic text-olive"
+    >
+        "No enseñamos un deporte, forjamos una mentalidad
+        inquebrantable para proteger lo que más importa."
+    </p>
     </div>
+    
 </section>

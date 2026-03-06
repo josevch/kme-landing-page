@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Instagram, Mail, Phone, MapPin } from "lucide-svelte";
-    import kmeLogo from "$lib/assets/KME-logo.png";
+    import kmeLogo from "$lib/assets/logo.svg";
 </script>
 
 <footer
@@ -18,17 +18,9 @@
                     <img
                         src={kmeLogo}
                         alt="KME Logo"
-                        class="w-12 h-12 object-contain"
+                        class="w-full h-full object-contain max-w-16 max-h-16"
                     />
-                    <span
-                        class="font-oswald text-2xl font-bold tracking-widest text-white uppercase"
-                    >
-                        Krav Maga
-                        <span
-                            class="block text-neon text-[10px] tracking-[0.2em]"
-                            >Evolution</span
-                        >
-                    </span>
+                   
                 </div>
                 <p
                     class="font-inter text-gray-400 text-sm leading-relaxed mb-6 max-w-xs"
