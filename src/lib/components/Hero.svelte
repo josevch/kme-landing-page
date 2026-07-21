@@ -113,7 +113,7 @@
 
     <!-- Scroll Down Indicator -->
     <a
-        href="#filosofia"
+        href="#nosotros"
         class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500 hover:text-white transition-colors animate-bounce z-20"
         aria-label="Scroll down"
     >

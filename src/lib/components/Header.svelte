@@ -3,94 +3,32 @@
     import kmeLogo from "$lib/assets/logo.svg";
     let isScrolled = $state(false);
     let isMobileMenuOpen = $state(false);
-
-    function handleScroll() {
-        isScrolled = window.scrollY > 50;
-    }
+    const links = [{ label: 'Programas', href: '#programas' }, { label: 'Filosofía', href: '#filosofia' }, { label: 'Horarios', href: '#horarios' }, { label: 'Eventos', href: '#eventos' }];
+    function handleScroll() { isScrolled = window.scrollY > 50; }
 </script>
 
 <svelte:window onscroll={handleScroll} />
-
-<header
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent {isScrolled
-        ? 'bg-carbon/95 backdrop-blur-md border-darkgray py-3 shadow-lg'
-        : 'bg-transparent py-5'}"
->
-    <div
-        class="container mx-auto px-6 max-w-7xl flex items-center justify-between"
-    >
-        <!-- Logo area -->
-        <a href="/" class="flex items-center gap-3">
-            <img
-                src={kmeLogo}
-                alt="KME Logo"
-                class="w-full h-full object-contain max-w-32 max-h-32"
-            />
-            <div>
-            
-            </div>
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent {isScrolled ? 'bg-carbon/95 backdrop-blur-md border-darkgray py-3 shadow-lg' : 'bg-transparent py-5'}">
+    <div class="container mx-auto px-6 max-w-7xl flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3" aria-label="Krav Maga Evolution Panamá, inicio">
+            <img src={kmeLogo} alt="Krav Maga Evolution Panamá" class="w-full h-full object-contain max-w-32 max-h-32" />
         </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8">
-            {#each ["Programas", "Filosofía", "Horarios", "Eventos"] as item}
-                <a
-                    href="#{item.toLowerCase()}"
-                    class="font-inter text-sm font-medium text-gray-300 hover:text-white transition-colors uppercase tracking-widest relative group"
-                >
-                    {item}
-                    <span
-                        class="absolute -bottom-2 left-0 w-0 h-0.5 bg-neon transition-all duration-300 group-hover:w-full"
-                    ></span>
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+            {#each links as item}
+                <a href={item.href} class="font-inter text-sm font-medium text-gray-300 hover:text-white transition-colors uppercase tracking-widest relative group">
+                    {item.label}<span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-neon transition-all duration-300 group-hover:w-full"></span>
                 </a>
             {/each}
-
-            <a
-                href="https://wa.me/50760701751"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ml-4 px-6 py-2.5 bg-neon hover:bg-lime-600 text-white font-oswald tracking-widest uppercase text-sm font-bold transition-all military-border flex items-center gap-2 group"
-            >
-                <span>Únete a la Legión</span>
-            </a>
+            <a href="https://wa.me/50760701751" target="_blank" rel="noopener noreferrer" class="ml-4 px-6 py-2.5 bg-neon hover:bg-lime-600 text-white font-oswald tracking-widest uppercase text-sm font-bold transition-all military-border">Únete a la Legión</a>
         </nav>
-
-        <!-- Mobile Menu Toggle -->
-        <button
-            class="md:hidden text-white hover:text-neon transition-colors"
-            onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)}
-            aria-label="Toggle menu"
-        >
-            {#if isMobileMenuOpen}
-                <X size={28} />
-            {:else}
-                <Menu size={28} />
-            {/if}
+        <button class="md:hidden text-white hover:text-neon transition-colors" onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)} aria-label="Abrir menú">
+            {#if isMobileMenuOpen}<X size={28} />{:else}<Menu size={28} />{/if}
         </button>
     </div>
-
-    <!-- Mobile Navigation Dropdown -->
     {#if isMobileMenuOpen}
-        <div
-            class="md:hidden absolute top-full left-0 w-full bg-carbon/98 backdrop-blur-xl border-b border-darkgray shadow-2xl py-6 px-6 flex flex-col gap-6 font-oswald text-lg"
-        >
-            {#each ["Programas", "Filosofía", "Horarios", "Eventos"] as item}
-                <a
-                    href="#{item.toLowerCase()}"
-                    onclick={() => (isMobileMenuOpen = false)}
-                    class="text-gray-300 hover:text-white transition-colors tracking-widest uppercase border-b border-darkgray/50 pb-3"
-                >
-                    {item}
-                </a>
-            {/each}
-            <a
-                href="https://wa.me/50760701751"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-2 w-full py-4 bg-neon text-center text-white font-oswald tracking-widest uppercase text-sm font-bold military-border"
-            >
-                Únete a la Legión
-            </a>
+        <div class="md:hidden absolute top-full left-0 w-full bg-carbon/98 backdrop-blur-xl border-b border-darkgray shadow-2xl py-6 px-6 flex flex-col gap-6 font-oswald text-lg">
+            {#each links as item}<a href={item.href} onclick={() => (isMobileMenuOpen = false)} class="text-gray-300 hover:text-white transition-colors tracking-widest uppercase border-b border-darkgray/50 pb-3">{item.label}</a>{/each}
+            <a href="https://wa.me/50760701751" target="_blank" rel="noopener noreferrer" class="mt-2 w-full py-4 bg-neon text-center text-white font-oswald tracking-widest uppercase text-sm font-bold military-border">Únete a la Legión</a>
         </div>
     {/if}
 </header>
